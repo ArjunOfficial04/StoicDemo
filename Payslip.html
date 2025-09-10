@@ -1,0 +1,277 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payslip Generetor</title>
+    <link rel="stylesheet" href="Payslip.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <form id="payslipForm">
+            <h2 style="text-align: center;">Payslip</h2>
+            <div style="display: flex; justify-content: space-between;">
+                <div class="a">
+                    <label class="logoName">Upload Logo</label><br>
+                    <!-- <input type="file" id="logoInput" accept="image/*"><br> -->
+                     <input type="file" id="logoInput" accept="image/png, image/jpeg, image/jpg">
+
+                    <img id="logoPreview" name="Company Logo"  alt="Logo Preview" style="max-height: 80px; margin-top: 0px; font-size: 15px;">
+                </div>
+
+              <div class=" payslip-month-container" style="text-align: end;">
+
+    <h2 class="Heading payHeading">Payslip For the Month</h2>
+    <input class="paySlipMonth" 
+           id="payMonth" 
+           type="month"
+           style="text-align: center; margin-top: -10px; padding: 10px;" />
+</div>
+
+            </div>
+
+            <div style="margin-top: 10px;">
+                <div class="company form-group" style="margin-bottom: 2px;">
+                    <label class="Heading">
+                        Company Name *
+                    </label>
+                    <input class="details" type="text"
+                        style="border-width: 1px;border-color: gray; margin-bottom: 10px;" placeholder="Company Name"
+                        id="companyName">
+                </div>
+
+                <div class="company form-group">
+                    <label class="Heading">
+                        Company Address *
+                    </label>
+                    <input class="details" type="text"
+                        style= "border-width: 1px;border-color: gray;  margin-bottom: 10px;" placeholder="Company Address"
+                        id="companyAddress">
+                </div>
+            </div>
+
+
+
+            <h3 class="Heading " style="text-align: justify;">Employee Pay Summary: <span
+                    style="color: red; text-align: justify;">*</span></h3>
+            <!-- <div class="employee-section">
+                <div class="form-group">
+                    <label class="Heading2" for="employeeName">Employee Name:</label>
+                    <input type="text" id="employeeName" placeholder="Eg:S">
+                </div>
+
+                <div class="form-group">
+                    <label class="Heading2" for="employeeId">Employee ID:</label>
+                    <input type="text" id="employeeId" placeholder="Eg: 012">
+                </div>
+
+                <div class="form-group">
+                    <label class="Heading2" for="payPeriod">Pay Period:</label>
+                    <input type="text" id="payPeriod" placeholder="Eg: 01">
+                </div> 
+
+                <div class="form-group">
+                    <label class="Heading2" for="paidDays">Paid Days:</label>
+                    <input type="number" id="paidDays" placeholder="Eg: 01">
+                </div>
+
+                <div class="form-group">
+                    <label class="Heading2" for="lossDays">Loss of Pay Days:</label>
+                    <input type="number" id="lossDays" placeholder="Eg: 01">
+                </div>
+
+                <div class="form-group">
+                    <label class="Heading2" for="payDate">Pay Date:</label>
+                    <input type="date" id="payDate">
+                </div>
+
+
+                <a href="#" id="addSummaryField" style="display:block; margin-top:10px;">+ Add Another Field</a>
+
+
+
+            </div>    -->
+
+
+           <div class="employee-section">
+  <div class="form-group">
+    <label class="Heading2" for="employeeName">Employee Name:</label>
+    <input type="text" id="employeeName" placeholder="Eg: S" />
+  </div>
+
+  <div class="form-group">
+    <label class="Heading2" for="employeeId">Employee ID:</label>
+    <input type="text" id="employeeId" placeholder="Eg: 012" />
+  </div>
+
+  <div class="form-group">
+    <label class="Heading2" for="payPeriod">Pay Period:</label>
+    <input type="text" id="payPeriod" placeholder="Eg: 01" />
+  </div>
+
+  <div class="form-group">
+    <label class="Heading2" for="paidDays">Paid Days:</label>
+    <input type="number" id="paidDays" placeholder="Eg: 01" />
+  </div>
+
+  <div class="form-group">
+    <label class="Heading2" for="lossDays">Loss of Pay Days:</label>
+    <input type="number" id="lossDays" placeholder="Eg: 01" />
+  </div>
+
+  <div class="form-group">
+    <label class="Heading2" for="payDate">Pay Date:</label>
+    <input type="date" id="payDate" />
+  </div>
+
+  <a href="#" id="addSummaryField" style="display:block; margin-top:10px;">+ Add Another Field</a>
+</div>
+
+            <div class="row-section">
+<div style="display: flex; gap: 20px; align-items: stretch;">
+ <!-- Earnings Section -->
+<div class="half-section card"
+     style="flex:1;border:1px solid #ccc;padding:10px;border-radius:8px;
+            display:flex;flex-direction:column;font-size:14px;">
+  <h3 class="Heading" style="margin:0 0 6px 0;">Earnings</h3>
+
+  <!-- Column headers -->
+  <div style="display:flex;gap:8px;margin-bottom:4px;">
+    <h4 style="flex:1;margin:0;">Earning Type</h4>
+    <h4 style="flex:1;margin:0;">Amount (₹)</h4>
+  </div>
+
+  <div id="earningsContainer">
+    <div class="earning-row"
+         style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+      <label style="flex:1;font-size:14px;color:#000;">Basic</label>
+      <input type="number" class="earning-amount" placeholder="Enter Amount"
+             style="flex:1;height:32px;font-size:14px;">
+    </div>
+
+    <div class="earning-row"
+         style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+      <label style="flex:1;font-size:14px;color:#000;">House Rent Allowance</label>
+      <input type="number" class="earning-amount" placeholder="Enter Amount"
+             style="flex:1;height:32px;font-size:14px;">
+    </div>
+
+    <!-- <hr style="margin:8px 0;border-top:1px solid #999;"> -->
+  </div>
+
+  <div style="margin-top:auto;">
+    <a href="#" id="addEarningRow"
+       style="display:inline-block;margin-top:8px;font-size:14px;">+ Add Earning Row</a>
+       <hr style="margin:8px 0;border-top:1px solid #999;">
+    <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:14px;">
+      <h4 style="margin:0;">Total Earning</h4>
+      <h4 id="onlyEarnings" style="margin:0;text-align:right;">₹ 0.00</h4>
+    </div>
+  </div>
+</div>
+
+<!-- Deductions Section -->
+<div class="half-section card"
+     style="flex:1;border:1px solid #ccc;padding:10px;border-radius:8px;
+            display:flex;flex-direction:column;font-size:14px;">
+  <h3 class="Heading" style="margin:0 0 6px 0;">Deductions</h3>
+
+  <!-- Column headers -->
+  <div style="display:flex;gap:8px;margin-bottom:4px;">
+    <h4 style="flex:1;margin:0;">Deduction Type</h4>
+    <h4 style="flex:1;margin:0;">Amount (₹)</h4>
+  </div>
+
+  <div id="deductionsContainer">
+    <div class="deduction-row"
+         style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+      <label style="flex:1;font-size:14px;color:#000;">Income Tax</label>
+      <input type="number" class="deduction-amount" placeholder="Enter Amount"
+             style="flex:1;height:32px;font-size:14px;">
+    </div>
+
+    <div class="deduction-row"
+         style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+      <label style="flex:1;font-size:14px;color:#000;">Provident Fund</label>
+      <input type="number" class="deduction-amount" placeholder="Enter Amount"
+             style="flex:1;height:32px;font-size:14px; margin-top: 2px;">
+    </div>
+
+    <!-- <hr style="margin:8px 0;border-top:1px solid #999;"> -->
+  </div>
+
+  <div style="margin-top:auto;">
+    <a href="#" id="addDeductionRow"
+       style="display:inline-block;margin-top:8px;font-size:14px;">+ Add Deduction Row</a>
+       <hr style="margin:8px 0;border-top:1px solid #999;">
+    <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:14px;">
+      <h4 style="margin:0;">Total Deduction</h4>
+      <h4 id="onlyDeduction" style="margin:0;text-align:right;">₹ 0.00</h4>
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+<!-- <hr style="margin: 0; border: none; border-top: 1px solid gray; width: 100%;">
+<h3 class="Heading" style="margin: 0px;">Net Payable Summary</h3>
+<div style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin: 0;">
+    <h3 class="Heading3" style="margin: 0;">Total Earning:</h3>
+    <h3 class="Heading3" id="displayTotalEarning" style="margin: 0;">₹ 0.00</h3>
+</div>
+
+<hr style="margin: 0; border: none; border-top: 1px solid gray; width: 100%;">
+
+<div style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin: 0;">
+    <h3 class="Heading3" style="margin: 0;">Total Deduction:</h3>
+    <h3 class="Heading3" id="displayTotalDeduction" style="margin: 0;">₹ 0:00</h3>
+</div>
+
+<hr style="margin: 0; border: none; border-top: 1px solid gray; width: 100%;">
+
+<div style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin: 0;">
+    <h3 style="margin: 0; color: green; font-weight: bold;" class="Heading3">Total Net Payable</h3>
+    <h3 id="netPay" style="margin: 0; color: green; font-weight: bold;">₹ 0.00</h3>
+</div>
+
+<hr style="margin: 0; border: none; border-top: 1px solid gray; width: 100%;"> -->
+
+
+ <div class="section summary" style="border: 1px solid #ccc; padding: 15px; border-radius: 12px;">
+                    <label class="section-title" style="padding-bottom: 10px;border-bottom:1px solid rgb(0, 90, 128); ">Net Payable Summary</label>
+                    <table style="width:100%; margin-bottom: 0;">
+                        <tr style="margin-bottom:0px ; padding-bottom: 20px ;">
+                            <td style="text-align:left; padding-bottom:10px ;border-bottom: 1px solid rgba(0, 0, 0, 0.378);">Total Earnings</td>
+                            <td style="text-align:right;padding-bottom:10px ;border-bottom: 1px solid rgba(0, 0, 0, 0.378);"><span id="displayTotalEarning">0.00</span> </td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:left;padding-bottom:10px ;border-bottom: 1px solid rgba(0, 0, 0, 0.378);">Total Deductions</td>
+                            <td style="text-align:right;padding-bottom:10px ; border-bottom: 1px solid rgba(0, 0, 0, 0.378);"><span id="displayTotalDeduction">0.00</span> </td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:left; font-weight:bold; color:rgb(0, 73, 128);padding-bottom:0px ; ">Total Net Payable</td>
+                            <td style="text-align:right; font-weight:bold; color:rgb(0, 73, 128);padding-bottom:0px ;"><span id="netPay">0.00</span> </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+<!-- Centered Button Container with minimal margin -->
+<div class="btn" style="width: 100%; display: flex; justify-content: center; margin-top: 10px;">
+  <div style="text-align: center;">
+    <button type="submit" id="printBtn" style="margin: 3px 6px;">Print Payslip</button>
+    <button type="reset" id="resetBtn" style="margin: 3px 6px;">Reset</button>
+  </div>
+</div>
+
+
+        </form>
+    </div>
+    <script src="Payslip.js"></script>
+</body>
+
+</html>
